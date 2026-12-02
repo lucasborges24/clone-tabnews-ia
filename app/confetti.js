@@ -13,16 +13,20 @@ export default function Confetti() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
+    // setState só dentro de callbacks, nunca direto no corpo do effect
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDone(true);
-      return;
+      const id = requestAnimationFrame(() => setDone(true));
+      return () => cancelAnimationFrame(id);
     }
     function update() {
       setSize({ width: window.innerWidth, height: window.innerHeight });
     }
-    update();
+    const id = requestAnimationFrame(update);
     window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   if (!size || done) return null;

@@ -36,7 +36,12 @@ export default async function Home() {
         <span>conteúdos publicados no TabNews</span>
       </div>
 
-      <a className="link" href={TABNEWS_URL} target="_blank" rel="noopener noreferrer">
+      <a
+        className="link"
+        href={TABNEWS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         visitar o site oficial
       </a>
     </main>
