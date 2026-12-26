@@ -21,6 +21,7 @@ npm run services:stop  # para o postgres local
 
 ## Convenções
 
+- Node: versão fixa em `engines.node` do `package.json` (fonte única). O `.nvmrc` e o CI seguem essa versão; ao trocar, atualize os dois.
 - Idioma: textos da interface, comentários e mensagens de commit em português (pt-BR).
 - Constantes de comportamento ficam no topo do arquivo em que são usadas. Ajuste-as ali em vez de usar números mágicos.
 - Mantenha o tom e a estética: planta técnica, humor de dev, textos curtos e em minúsculas.
