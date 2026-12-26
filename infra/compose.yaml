@@ -1,0 +1,19 @@
+services:
+  database:
+    image: postgres:19.0
+    container_name: tabnews-postgres
+    env_file:
+      - ../.env.development
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # a partir do postgres 18 o volume é montado em /var/lib/postgresql
+      - tabnews-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  tabnews-pgdata:

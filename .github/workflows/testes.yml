@@ -8,6 +8,27 @@ on:
 jobs:
   testes:
     runs-on: ubuntu-latest
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: senha-do-ci
+      POSTGRES_DB: tabnews
+      DATABASE_URL: postgres://postgres:senha-do-ci@localhost:5432/tabnews
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: senha-do-ci
+          POSTGRES_DB: tabnews
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d tabnews"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
