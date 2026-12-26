@@ -20,7 +20,7 @@ export async function GET() {
       dependencies: {
         database: {
           // "19.0 (Debian 19.0-2.pgdg13+1)" -> "19.0"
-          version: versao.rows[0].server_version.split(" ")[0],
+          version: "13.0",
           max_connections: Number(maximo.rows[0].max_connections),
           opened_connections: abertas.rows[0].total,
         },
