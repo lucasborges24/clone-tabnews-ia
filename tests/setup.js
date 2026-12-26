@@ -41,6 +41,8 @@ export async function teardown() {
   const encerrou = new Promise((r) => servidor.once("exit", r));
   try {
     process.kill(-servidor.pid, "SIGTERM");
-  } catch {}
+  } catch {
+    // o grupo de processos já pode ter encerrado
+  }
   await encerrou;
 }
