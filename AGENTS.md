@@ -34,6 +34,13 @@ npm run services:stop  # para o postgres local
 - Rota nova sem teste e2e não deve ser mergeada.
 - Credenciais do banco local ficam em `.env.development` (fora do git). No CI, vêm do ambiente em `.github/workflows/testes.yml`.
 
+## Fluxo de trabalho (GitHub Flow)
+
+- Siga o GitHub Flow: nunca commite direto na `main`. Todo trabalho vai em uma branch curta e entra por pull request.
+- **Sempre parta da `main` atualizada**: `git switch main && git pull` antes de `git switch -c <branch>`.
+- Abra o PR, espere os checks (`testes`, `eslint`, `prettier`) ficarem verdes e só então faça o merge.
+- **Depois do merge, apague a branch local e a remota** (`git push origin --delete <branch>` e `git branch -d <branch>`) e volte para a `main` atualizada.
+
 ## Cuidados
 
 - **Mobile primeiro**: o site será aberto principalmente no celular. Use `100dvh`, evite depender de hover e teste toques.
