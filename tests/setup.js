@@ -1,8 +1,7 @@
 import { spawn, spawnSync } from "node:child_process";
-import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { existsSync } from "node:fs";
+import { BASE_URL, PORTA } from "./config.js";
 
-const PORTA = 3100;
-const BASE_URL = `http://localhost:${PORTA}`;
 const TEMPO_MAXIMO_SUBIDA_MS = 30_000;
 
 let servidor;
@@ -20,7 +19,12 @@ async function esperarServidor() {
   throw new Error("servidor não subiu a tempo");
 }
 
-beforeAll(async () => {
+// sobe o servidor de produção uma única vez para todos os testes e2e
+export async function setup() {
+  // localmente as credenciais vêm do .env.development; no CI, do ambiente
+  // (variáveis já definidas no ambiente têm prioridade)
+  if (existsSync(".env.development")) process.loadEnvFile(".env.development");
+
   const build = spawnSync("npm", ["run", "build"], { stdio: "inherit" });
   if (build.status !== 0) throw new Error("build falhou");
 
@@ -30,26 +34,13 @@ beforeAll(async () => {
     detached: true,
   });
   await esperarServidor();
-});
+}
 
-afterAll(async () => {
+export async function teardown() {
   if (!servidor?.pid) return;
   const encerrou = new Promise((r) => servidor.once("exit", r));
   try {
     process.kill(-servidor.pid, "SIGTERM");
   } catch {}
   await encerrou;
-});
-
-describe("site em produção", () => {
-  test('home retorna 200 e mostra "em construção"', async () => {
-    const res = await fetch(BASE_URL);
-    expect(res.status).toBe(200);
-    expect(await res.text()).toContain("em construção");
-  });
-
-  test("rota inexistente retorna 404", async () => {
-    const res = await fetch(`${BASE_URL}/essa-rota-nao-existe`);
-    expect(res.status).toBe(404);
-  });
-});
+}

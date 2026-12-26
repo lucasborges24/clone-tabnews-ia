@@ -14,6 +14,9 @@ O visual imita uma planta arquitetônica (papel com grade, rótulos de canto, co
 npm run dev     # servidor de desenvolvimento
 npm run build   # build de produção
 npm start       # serve o build de produção
+npm test        # build + sobe o servidor + testes e2e (precisa do banco no ar)
+npm run services:up    # sobe o postgres local (docker)
+npm run services:stop  # para o postgres local
 ```
 
 ## Convenções
@@ -22,6 +25,14 @@ npm start       # serve o build de produção
 - Constantes de comportamento ficam no topo do arquivo em que são usadas. Ajuste-as ali em vez de usar números mágicos.
 - Mantenha o tom e a estética: planta técnica, humor de dev, textos curtos e em minúsculas.
 - Cores e fontes devem usar as variáveis CSS existentes em `app/globals.css`.
+
+## Rotas e testes
+
+- **Toda rota precisa de um teste e2e** em `tests/`, espelhando o caminho da rota (ex.: `/api/v1/status` → `tests/api/v1/status/get.test.js`).
+- Os testes e2e acessam o servidor de produção (`next start`) e o banco **de verdade**. Não use mocks de banco nem de rede.
+- O servidor sobe uma vez só, em `tests/setup.js`. Porta e URL ficam em `tests/config.js`.
+- Rota nova sem teste e2e não deve ser mergeada.
+- Credenciais do banco local ficam em `.env.development` (fora do git). No CI, vêm do ambiente em `.github/workflows/testes.yml`.
 
 ## Cuidados
 
